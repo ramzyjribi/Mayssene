@@ -1,11 +1,16 @@
 import Image from "next/image";
 import AnimatedAvatar from "@/components/AnimatedAvatar";
 import BirthdayBanner from "@/components/BirthdayBanner";
+import SiteHeader from "@/components/SiteHeader";
+import FloatingDecorations from "@/components/motion/FloatingDecorations";
+import MotionProvider from "@/components/motion/MotionProvider";
+import { RevealCard, RevealSection, StaggerContainer } from "@/components/motion/Reveal";
+import TimelineConnector from "@/components/motion/TimelineConnector";
 import { dreams } from "@/data/dreams";
 import { guestbookMessages } from "@/data/guestbookMessages";
 import { currentInterests, futureInterests, universeCards } from "@/data/interests";
 import { favoriteBias, favoriteGroups, type KpopProfile } from "@/data/kpop";
-import { birthDate, hero, navigationItems } from "@/data/site";
+import { birthDate, hero } from "@/data/site";
 import { youtubeChannelUrl, youtubeVideos, type YouTubeVideo } from "@/data/youtubeVideos";
 
 const studioSteps = [
@@ -35,12 +40,16 @@ const schoolTimeline = [
   "Nouveaux rêves",
 ] as const;
 
+const studioSymbols = ["✎", "✂", "✦", "↗"] as const;
+const dreamSymbols = ["🩺", "✈", "🗼", "▶", "✦"] as const;
+
 export default function Home() {
   const featuredVideo = youtubeVideos.find((video) => video.featured);
   const secondaryVideos = youtubeVideos.filter((video) => !video.featured);
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#fffaf3] text-[#3d3036]">
+    <MotionProvider>
+      <main className="min-h-screen overflow-hidden bg-[#fffaf3] text-[#3d3036]">
       <SiteHeader />
       <BirthdayBanner birthDate={birthDate} />
 
@@ -49,104 +58,126 @@ export default function Home() {
         className="relative isolate min-h-[calc(100svh-72px)] px-5 py-14 sm:px-8 lg:px-10"
       >
         <SoftPattern />
+        <FloatingDecorations />
         <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.03fr_0.97fr]">
-          <div className="max-w-2xl pt-8 text-center lg:text-left">
-            <p className="section-kicker mx-auto lg:mx-0">Mayssene World</p>
-            <h1 className="mt-5 text-5xl font-black leading-[1.02] text-[#46313d] sm:text-6xl lg:text-7xl">
-              {hero.title}
-            </h1>
-            <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-[#725b65] sm:text-xl lg:mx-0">
-              {hero.subtitle}
-            </p>
-            <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
-              <a className="primary-action" href="#univers">
-                {hero.cta}
-              </a>
-              <a className="secondary-action" href={youtubeChannelUrl} target="_blank" rel="noreferrer">
-                Ma chaîne YouTube
-              </a>
-            </div>
-          </div>
+          <StaggerContainer className="max-w-2xl pt-8 text-center lg:text-left" stagger={0.12}>
+            <RevealCard>
+              <p className="section-kicker hero-kicker mx-auto lg:mx-0">Mayssene World</p>
+            </RevealCard>
+            <RevealCard>
+              <h1 className="mt-5 text-5xl font-black leading-[1.02] text-[#46313d] sm:text-6xl lg:text-7xl">
+                {hero.title}
+              </h1>
+            </RevealCard>
+            <RevealCard>
+              <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-[#725b65] sm:text-xl lg:mx-0">
+                {hero.subtitle}
+              </p>
+            </RevealCard>
+            <RevealCard>
+              <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
+                <a className="primary-action hero-action" href="#univers">
+                  {hero.cta}
+                </a>
+                <a className="secondary-action" href={youtubeChannelUrl} target="_blank" rel="noreferrer">
+                  Ma chaîne YouTube
+                </a>
+              </div>
+            </RevealCard>
+          </StaggerContainer>
 
-          <div className="relative mx-auto w-full max-w-[420px]">
+          <RevealSection className="relative mx-auto w-full max-w-[420px]" delay={0.18}>
             <div className="absolute inset-x-8 bottom-2 h-24 rounded-full bg-[#b08978]/15 blur-2xl" />
             <AnimatedAvatar />
-          </div>
+          </RevealSection>
         </div>
 
-        <div className="mx-auto mt-10 grid max-w-6xl gap-4 sm:grid-cols-3">
-          <HeroNote title="Créative" text="Je monte mes vidéos et j'aime inventer des ambiances." />
-          <HeroNote title="Curieuse" text="J'ai plein de rêves et de nouvelles passions à découvrir." />
-          <HeroNote title="K-Pop mood" text="Des chansons, des chorés et une esthétique qui m'inspirent." />
-        </div>
+        <StaggerContainer className="mx-auto mt-10 grid max-w-6xl gap-4 sm:grid-cols-3">
+          <RevealCard><HeroNote title="Créative" text="Je monte mes vidéos et j'aime inventer des ambiances." /></RevealCard>
+          <RevealCard><HeroNote title="Curieuse" text="J'ai plein de rêves et de nouvelles passions à découvrir." /></RevealCard>
+          <RevealCard><HeroNote title="K-Pop mood" text="Des chansons, des chorés et une esthétique qui m'inspirent." /></RevealCard>
+        </StaggerContainer>
       </section>
 
       <Section id="interets" kicker="Aujourd'hui" title="Ce que j'aime en ce moment">
-        <div className="grid gap-4 md:grid-cols-5">
+        <StaggerContainer className="grid gap-4 md:grid-cols-5">
           {currentInterests.map((interest) => (
-            <MiniCard key={interest.title} {...interest} />
+            <RevealCard key={interest.title}><MiniCard {...interest} /></RevealCard>
           ))}
-        </div>
+        </StaggerContainer>
 
         <div className="mt-10">
           <h3 className="text-xl font-bold text-[#46313d]">Demain je pourrais découvrir</h3>
-          <div className="mt-4 grid gap-4 md:grid-cols-5">
+          <StaggerContainer className="mt-4 grid gap-4 md:grid-cols-5">
             {futureInterests.map((interest) => (
-              <MiniCard key={interest.title} {...interest} muted />
+              <RevealCard key={interest.title}><MiniCard {...interest} muted /></RevealCard>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </Section>
 
       <Section id="univers" kicker="Mon univers" title="Mes mondes préférés">
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+        <StaggerContainer className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
           {universeCards.map((card) => (
-            <a
-              key={card.title}
-              href={card.href}
-              className="group rounded-[8px] border border-[#ead7df] bg-white/70 p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#d6b85f] hover:shadow-xl hover:shadow-[#d8a7b1]/20"
-            >
-              <h3 className="text-lg font-bold text-[#46313d]">{card.title}</h3>
-              <p className="mt-3 text-sm leading-6 text-[#725b65]">{card.text}</p>
-              <span className="mt-5 inline-flex text-sm font-semibold text-[#9b6f2f] transition group-hover:translate-x-1">
-                Explorer →
-              </span>
-            </a>
+            <RevealCard key={card.title}>
+              <a
+                href={card.href}
+                className="motion-card group block h-full rounded-[8px] border border-[#ead7df] bg-white/70 p-5 shadow-sm"
+              >
+                <h3 className="text-lg font-bold text-[#46313d]">{card.title}</h3>
+                <p className="mt-3 text-sm leading-6 text-[#725b65]">{card.text}</p>
+                <span className="mt-5 inline-flex text-sm font-semibold text-[#9b6f2f] transition group-hover:translate-x-1">
+                  Explorer →
+                </span>
+              </a>
+            </RevealCard>
           ))}
-        </div>
+        </StaggerContainer>
       </Section>
 
       <Section id="youtube" kicker="Ma chaîne YouTube" title="Je réalise moi-même mes montages vidéos">
-        <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-          {featuredVideo ? <FeaturedVideo video={featuredVideo} /> : null}
-          <div className="grid gap-3">
+        <StaggerContainer className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]" stagger={0.14}>
+          {featuredVideo ? <RevealCard><FeaturedVideo video={featuredVideo} /></RevealCard> : null}
+          <RevealCard>
+            <StaggerContainer className="grid gap-3" stagger={0.06}>
             {secondaryVideos.map((video) => (
-              <VideoLink key={video.url} video={video} />
+              <RevealCard key={video.url}><VideoLink video={video} /></RevealCard>
             ))}
-          </div>
-        </div>
+            </StaggerContainer>
+          </RevealCard>
+        </StaggerContainer>
       </Section>
 
       <Section id="studio" kicker="Mon studio créatif" title="Comment je crée mes vidéos">
-        <div className="grid gap-4 md:grid-cols-4">
+        <div className="timeline-shell">
+          <TimelineConnector />
+          <StaggerContainer className="timeline-grid grid gap-4 md:grid-cols-4">
           {studioSteps.map((step, index) => (
-            <article key={step.title} className="relative rounded-[8px] border border-[#ead7df] bg-white/75 p-5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#46313d] text-sm font-bold text-white">
-                {index + 1}
-              </span>
-              <h3 className="mt-5 text-lg font-bold text-[#46313d]">{step.title}</h3>
-              <p className="mt-3 text-sm leading-6 text-[#725b65]">{step.text}</p>
-            </article>
+            <RevealCard key={step.title}>
+              <article className="timeline-card motion-card relative h-full rounded-[8px] border border-[#ead7df] bg-white/90 p-5">
+                <span className="timeline-number flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#46313d] text-sm font-bold text-white">
+                  {index + 1}
+                </span>
+                <span aria-hidden="true" className="studio-symbol">{studioSymbols[index]}</span>
+                <div className="timeline-copy">
+                  <h3 className="mt-5 text-lg font-bold text-[#46313d]">{step.title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-[#725b65]">{step.text}</p>
+                </div>
+              </article>
+            </RevealCard>
           ))}
+          </StaggerContainer>
         </div>
       </Section>
 
       <section id="kpop" className="bg-[#f7edf3] px-5 py-20 sm:px-8 lg:px-10">
         <div className="mx-auto max-w-6xl">
-          <p className="section-kicker">Mon univers K-Pop</p>
-          <h2 className="mt-4 max-w-3xl text-4xl font-black leading-tight text-[#46313d] sm:text-5xl">
-            Les groupes et bias qui m&apos;inspirent
-          </h2>
+          <RevealSection>
+            <p className="section-kicker">Mon univers K-Pop</p>
+            <h2 className="mt-4 max-w-3xl text-4xl font-black leading-tight text-[#46313d] sm:text-5xl">
+              Les groupes et bias qui m&apos;inspirent
+            </h2>
+          </RevealSection>
 
           <KpopGallery title="Mes groupes favoris" items={favoriteGroups} />
           <KpopGallery title="Mes Bias" items={favoriteBias} compact />
@@ -154,67 +185,77 @@ export default function Home() {
       </section>
 
       <Section id="roblox" kicker="Roblox Corner" title="Mon carnet de collection">
-        <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
-          <div className="rounded-[8px] border border-[#ead7df] bg-white/75 p-6">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#9c6b83]">
-              Jeu préféré
-            </p>
-            <h3 className="mt-3 text-3xl font-black text-[#46313d]">Brookhaven</h3>
-            <p className="mt-4 leading-7 text-[#725b65]">
-              J&apos;aime imaginer des scènes, créer des moments et collectionner les petits souvenirs de jeu.
-            </p>
-          </div>
+        <StaggerContainer className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr]" stagger={0.12}>
+          <RevealCard>
+            <div className="motion-card h-full rounded-[8px] border border-[#ead7df] bg-white/75 p-6">
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#9c6b83]">
+                Jeu préféré
+              </p>
+              <h3 className="mt-3 text-3xl font-black text-[#46313d]">Brookhaven</h3>
+              <p className="mt-4 leading-7 text-[#725b65]">
+                J&apos;aime imaginer des scènes, créer des moments et collectionner les petits souvenirs de jeu.
+              </p>
+            </div>
+          </RevealCard>
 
-          <div className="grid gap-4 sm:grid-cols-3">
-            {["Captures d'écran", "Moments préférés", "Histoires à inventer"].map((item) => (
-              <article key={item} className="notebook-card">
-                <span className="text-2xl">✦</span>
-                <h3 className="mt-4 text-lg font-bold text-[#46313d]">{item}</h3>
-                <p className="mt-3 text-sm leading-6 text-[#725b65]">
-                  Contenu à compléter avec les souvenirs Roblox préférés.
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
+          <RevealCard>
+            <StaggerContainer className="grid h-full gap-4 sm:grid-cols-3" stagger={0.07}>
+              {["Captures d'écran", "Moments préférés", "Histoires à inventer"].map((item) => (
+                <RevealCard key={item}>
+                  <article className="notebook-card motion-card h-full">
+                    <span className="text-2xl">✦</span>
+                    <h3 className="mt-4 text-lg font-bold text-[#46313d]">{item}</h3>
+                    <p className="mt-3 text-sm leading-6 text-[#725b65]">
+                      Contenu à compléter avec les souvenirs Roblox préférés.
+                    </p>
+                  </article>
+                </RevealCard>
+              ))}
+            </StaggerContainer>
+          </RevealCard>
+        </StaggerContainer>
       </Section>
 
       <Section id="reves" kicker="Mes rêves" title="Les choses que j&apos;aimerais vivre">
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-          {dreams.map((dream) => (
-            <article key={dream.title} className="overflow-hidden rounded-[8px] border border-[#ead7df] bg-white/75">
-              {dream.visual === "youtube" ? (
-                <div className="flex aspect-[4/3] items-center justify-center bg-[#fff4f4] px-6" aria-label="YouTube">
-                  <div className="flex flex-col items-center gap-4">
-                    <span className="flex aspect-video w-40 items-center justify-center rounded-[22px] bg-[#ff0033] shadow-[0_12px_30px_rgba(255,0,51,0.22)] sm:w-52 lg:w-28 xl:w-32">
-                      <span className="ml-1 block h-0 w-0 border-y-[20px] border-l-[32px] border-y-transparent border-l-white lg:border-y-[14px] lg:border-l-[22px] xl:border-y-[16px] xl:border-l-[26px]" />
-                    </span>
-                    <span className="text-3xl font-black text-[#0f0f0f] lg:text-xl xl:text-2xl">YouTube</span>
+        <StaggerContainer className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+          {dreams.map((dream, index) => (
+            <RevealCard key={dream.title}>
+              <article className="motion-card group relative h-full overflow-hidden rounded-[8px] border border-[#ead7df] bg-white/75">
+                <span aria-hidden="true" className="dream-floating-icon">{dreamSymbols[index]}</span>
+                {dream.visual === "youtube" ? (
+                  <div className="flex aspect-[4/3] items-center justify-center bg-[#fff4f4] px-6" aria-label="YouTube">
+                    <div className="flex flex-col items-center gap-4">
+                      <span className="flex aspect-video w-40 items-center justify-center rounded-[22px] bg-[#ff0033] shadow-[0_12px_30px_rgba(255,0,51,0.22)] sm:w-52 lg:w-28 xl:w-32">
+                        <span className="ml-1 block h-0 w-0 border-y-[20px] border-l-[32px] border-y-transparent border-l-white lg:border-y-[14px] lg:border-l-[22px] xl:border-y-[16px] xl:border-l-[26px]" />
+                      </span>
+                      <span className="text-3xl font-black text-[#0f0f0f] lg:text-xl xl:text-2xl">YouTube</span>
+                    </div>
                   </div>
+                ) : dream.image ? (
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <Image
+                      src={dream.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 20vw, 50vw"
+                      className={`${dream.imageFit === "contain" ? "bg-white object-contain" : "object-cover"} transition duration-500 group-hover:scale-[1.035]`}
+                    />
+                  </div>
+                ) : null}
+                <div className="p-5">
+                  <h3 className="text-lg font-bold text-[#46313d]">{dream.title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-[#725b65]">{dream.description}</p>
+                  {dream.visual === "youtube" ? <DreamMilestones /> : null}
                 </div>
-              ) : dream.image ? (
-                <div className="relative aspect-[4/3]">
-                  <Image
-                    src={dream.image}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 20vw, 50vw"
-                    className={dream.imageFit === "contain" ? "bg-white object-contain" : "object-cover"}
-                  />
-                </div>
-              ) : null}
-              <div className="p-5">
-                <h3 className="text-lg font-bold text-[#46313d]">{dream.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-[#725b65]">{dream.description}</p>
-              </div>
-            </article>
+              </article>
+            </RevealCard>
           ))}
-        </div>
+        </StaggerContainer>
       </Section>
 
       <section id="futur" className="bg-[#fff6ec] px-5 py-20 sm:px-8 lg:px-10">
         <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-          <div>
+          <RevealSection>
             <p className="section-kicker">Quand je serai grande</p>
             <h2 className="mt-4 text-4xl font-black leading-tight text-[#46313d] sm:text-5xl">
               👩‍⚕️ Future pédiatre
@@ -223,43 +264,54 @@ export default function Home() {
               J&apos;aimerais aider les enfants, les écouter et les rassurer. C&apos;est un rêve qui peut grandir avec moi,
               étape par étape.
             </p>
-          </div>
+          </RevealSection>
 
-          <div className="relative aspect-[3/2] overflow-hidden rounded-[8px] border border-[#ead7df] bg-white">
-            <Image
-              src="/pediatre2.jpg"
-              alt="Un ours en peluche avec un stéthoscope"
-              fill
-              sizes="(min-width: 1024px) 55vw, 100vw"
-              className="object-cover"
-            />
-          </div>
+          <RevealSection delay={0.12}>
+            <div className="motion-card group relative aspect-[3/2] overflow-hidden rounded-[8px] border border-[#ead7df] bg-white">
+              <Image
+                src="/pediatre2.jpg"
+                alt="Un ours en peluche avec un stéthoscope"
+                fill
+                sizes="(min-width: 1024px) 55vw, 100vw"
+                className="object-cover transition duration-700 group-hover:scale-[1.025]"
+              />
+            </div>
+          </RevealSection>
         </div>
       </section>
 
       <Section id="college" kicker="Vers le collège" title="Un souvenir de cette nouvelle étape">
-        <div className="grid gap-3 md:grid-cols-5">
-          {schoolTimeline.map((step, index) => (
-            <article key={step} className="rounded-[8px] border border-[#ead7df] bg-white/75 p-5 text-center">
-              <span className="mx-auto flex h-8 w-8 items-center justify-center rounded-full bg-[#d6b85f] text-sm font-bold text-white">
-                {index + 1}
-              </span>
-              <h3 className="mt-4 text-base font-bold text-[#46313d]">{step}</h3>
-            </article>
-          ))}
+        <div className="timeline-shell school-timeline">
+          <TimelineConnector />
+          <StaggerContainer className="timeline-grid grid gap-3 md:grid-cols-5">
+            {schoolTimeline.map((step, index) => (
+              <RevealCard key={step}>
+                <article className="timeline-card motion-card h-full rounded-[8px] border border-[#ead7df] bg-white/90 p-5 text-left md:text-center">
+                  <span className="timeline-number flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#d6b85f] text-sm font-bold text-white md:mx-auto">
+                    {index + 1}
+                  </span>
+                  <div className="timeline-copy">
+                    <h3 className="mt-4 text-base font-bold text-[#46313d]">{step}</h3>
+                  </div>
+                </article>
+              </RevealCard>
+            ))}
+          </StaggerContainer>
         </div>
       </Section>
 
       <Section id="livre-or" kicker="Livre d'or" title="Des messages à garder près de moi">
-        <div className="grid gap-4 md:grid-cols-4">
-          {guestbookMessages.map((message) => (
-            <article key={message.relation} className="rounded-[8px] border border-[#ead7df] bg-white/75 p-5">
-              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#9c6b83]">{message.relation}</p>
-              <h3 className="mt-3 text-xl font-bold text-[#46313d]">{message.author}</h3>
-              <p className="mt-4 text-sm leading-6 text-[#725b65]">{message.message}</p>
-            </article>
+        <StaggerContainer className="grid gap-4 md:grid-cols-4" stagger={0.11}>
+          {guestbookMessages.map((message, index) => (
+            <RevealCard key={`${message.relation}-${message.author}-${index}`}>
+              <article className="guestbook-letter motion-card h-full rounded-[8px] border border-[#ead7df] bg-white/75 p-5">
+                <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#9c6b83]">{message.relation}</p>
+                <h3 className="mt-3 text-xl font-bold text-[#46313d]">{message.author}</h3>
+                <p className="mt-4 whitespace-pre-line text-sm leading-6 text-[#725b65]">{message.message}</p>
+              </article>
+            </RevealCard>
           ))}
-        </div>
+        </StaggerContainer>
       </Section>
 
       <footer className="border-t border-[#ead7df] bg-[#46313d] px-5 py-10 text-white sm:px-8 lg:px-10">
@@ -275,29 +327,8 @@ export default function Home() {
           </div>
         </div>
       </footer>
-    </main>
-  );
-}
-
-function SiteHeader() {
-  return (
-    <header className="sticky top-0 z-40 border-b border-[#ead7df]/80 bg-[#fffaf3]/88 px-4 py-3 backdrop-blur-xl">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4" aria-label="Navigation principale">
-        <a href="#accueil" className="text-base font-black text-[#46313d]">
-          Mayssene World
-        </a>
-        <div className="hidden items-center gap-1 lg:flex">
-          {navigationItems.map((item) => (
-            <a key={item.href} href={item.href} className="rounded-[8px] px-3 py-2 text-sm font-semibold text-[#725b65] transition hover:bg-white hover:text-[#46313d]">
-              {item.label}
-            </a>
-          ))}
-        </div>
-        <a href="#youtube" className="rounded-[8px] bg-[#46313d] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#6f4f5e]">
-          YouTube
-        </a>
-      </nav>
-    </header>
+      </main>
+    </MotionProvider>
   );
 }
 
@@ -315,10 +346,12 @@ function Section({
   return (
     <section id={id} className="px-5 py-20 sm:px-8 lg:px-10">
       <div className="mx-auto max-w-6xl">
-        <p className="section-kicker">{kicker}</p>
-        <h2 className="mt-4 max-w-3xl text-4xl font-black leading-tight text-[#46313d] sm:text-5xl">
-          {title}
-        </h2>
+        <RevealSection>
+          <p className="section-kicker">{kicker}</p>
+          <h2 className="mt-4 max-w-3xl text-4xl font-black leading-tight text-[#46313d] sm:text-5xl">
+            {title}
+          </h2>
+        </RevealSection>
         <div className="mt-8">{children}</div>
       </div>
     </section>
@@ -336,7 +369,7 @@ function SoftPattern() {
 
 function HeroNote({ title, text }: { title: string; text: string }) {
   return (
-    <article className="rounded-[8px] border border-white/70 bg-white/62 p-5 shadow-sm backdrop-blur">
+    <article className="motion-card h-full rounded-[8px] border border-white/70 bg-white/62 p-5 shadow-sm backdrop-blur">
       <h2 className="text-lg font-bold text-[#46313d]">{title}</h2>
       <p className="mt-2 text-sm leading-6 text-[#725b65]">{text}</p>
     </article>
@@ -355,7 +388,7 @@ function MiniCard({
   muted?: boolean;
 }) {
   return (
-    <article className={`rounded-[8px] border p-5 ${muted ? "border-[#ead7df] bg-[#fff6ec]/70" : "border-[#ead7df] bg-white/75"}`}>
+    <article className={`motion-card h-full rounded-[8px] border p-5 ${muted ? "border-[#ead7df] bg-[#fff6ec]/70" : "border-[#ead7df] bg-white/75"}`}>
       <span className="text-3xl" aria-hidden="true">
         {icon}
       </span>
@@ -367,7 +400,7 @@ function MiniCard({
 
 function FeaturedVideo({ video }: { video: YouTubeVideo }) {
   return (
-    <article className="overflow-hidden rounded-[8px] border border-[#ead7df] bg-white/75 shadow-sm">
+    <article className="youtube-card motion-card h-full overflow-hidden rounded-[8px] border border-[#ead7df] bg-white/75 shadow-sm">
       <div className="aspect-video w-full bg-[#241a20]">
         <iframe
           title={video.title}
@@ -378,7 +411,10 @@ function FeaturedVideo({ video }: { video: YouTubeVideo }) {
         />
       </div>
       <div className="p-5">
-        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#9c6b83]">Vidéo mise en avant</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#9c6b83]">Vidéo mise en avant</p>
+          <span className="creator-badge">Créé par Mayssene</span>
+        </div>
         <h3 className="mt-2 text-2xl font-black text-[#46313d]">{video.title}</h3>
         <p className="mt-3 leading-7 text-[#725b65]">{video.description}</p>
       </div>
@@ -392,9 +428,12 @@ function VideoLink({ video }: { video: YouTubeVideo }) {
       href={video.url}
       target="_blank"
       rel="noreferrer"
-      className="group rounded-[8px] border border-[#ead7df] bg-white/75 p-4 transition hover:-translate-y-0.5 hover:border-[#d6b85f] hover:shadow-lg hover:shadow-[#d8a7b1]/15"
+      className="youtube-link motion-card group block h-full rounded-[8px] border border-[#ead7df] bg-white/75 p-4"
     >
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9c6b83]">{video.type}</p>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9c6b83]">{video.type}</p>
+        <span className="creator-badge">Créé par Mayssene</span>
+      </div>
       <h3 className="mt-2 text-lg font-bold text-[#46313d]">{video.title}</h3>
       <p className="mt-2 text-sm leading-6 text-[#725b65]">{video.description}</p>
       <span className="mt-3 inline-flex text-sm font-semibold text-[#9b6f2f] transition group-hover:translate-x-1">
@@ -415,26 +454,49 @@ function KpopGallery({
 }) {
   return (
     <div className="mt-10">
-      <h3 className="text-2xl font-black text-[#46313d]">{title}</h3>
-      <div className={`mt-5 grid gap-4 ${compact ? "sm:grid-cols-2 lg:grid-cols-5" : "sm:grid-cols-2 lg:grid-cols-4"}`}>
+      <RevealSection>
+        <h3 className="text-2xl font-black text-[#46313d]">{title}</h3>
+      </RevealSection>
+      <StaggerContainer className={`mt-5 grid gap-4 ${compact ? "sm:grid-cols-2 lg:grid-cols-5" : "sm:grid-cols-2 lg:grid-cols-4"}`}>
         {items.map((item) => (
-          <article key={item.name} className="group overflow-hidden rounded-[8px] border border-white/80 bg-white/70 shadow-sm">
-            <div className={`relative ${compact ? "aspect-[4/5]" : "aspect-[4/3]"}`}>
-              <Image
-                src={item.image}
-                alt={item.name}
-                fill
-                sizes={compact ? "(min-width: 1024px) 20vw, 50vw" : "(min-width: 1024px) 25vw, 50vw"}
-                className="object-cover transition duration-500 group-hover:scale-105"
-              />
-            </div>
-            <div className="p-4">
-              <h4 className="text-lg font-bold text-[#46313d]">{item.name}</h4>
-              <p className="mt-2 text-sm leading-6 text-[#725b65]">{item.description}</p>
-            </div>
-          </article>
+          <RevealCard key={item.name}>
+            <article className="photocard motion-card group h-full overflow-hidden rounded-[8px] border border-white/80 bg-white/70 shadow-sm">
+              <div className={`photocard-image relative overflow-hidden ${compact ? "aspect-[4/5]" : "aspect-[4/3]"}`}>
+                <Image
+                  src={item.image}
+                  alt={item.name}
+                  fill
+                  sizes={compact ? "(min-width: 1024px) 20vw, 50vw" : "(min-width: 1024px) 25vw, 50vw"}
+                  className="object-cover transition duration-500 group-hover:scale-105"
+                />
+                <span className="photocard-badge">{compact ? "Bias" : "Favori"}</span>
+              </div>
+              <div className="p-4">
+                <h4 className="text-lg font-bold text-[#46313d]">{item.name}</h4>
+                <p className="mt-2 text-sm leading-6 text-[#725b65]">{item.description}</p>
+              </div>
+            </article>
+          </RevealCard>
         ))}
+      </StaggerContainer>
+    </div>
+  );
+}
+
+function DreamMilestones() {
+  return (
+    <div className="mt-5" aria-label="Progression symbolique du rêve YouTube">
+      <div className="mb-2 flex items-center justify-between text-[10px] font-bold uppercase text-[#9c6b83]">
+        <span>Créer</span>
+        <span>Grandir</span>
+        <span>1 million</span>
       </div>
+      <div className="dream-progress-track">
+        <span className="dream-progress-start" />
+        <span className="dream-progress-dot left-1/2" />
+        <span className="dream-progress-dot right-0" />
+      </div>
+      <p className="mt-2 text-xs font-semibold text-[#9b6f2f]">Aventure en cours</p>
     </div>
   );
 }

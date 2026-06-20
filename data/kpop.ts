@@ -34,9 +34,9 @@ export const favoriteBias: KpopProfile[] = [
     description: "Une voix douce et reconnaissable.",
   },
   {
-    name: "Nayeon",
-    image: "/bias/nayeon.webp",
-    description: "Un sourire lumineux et beaucoup d'énergie.",
+    name: "Ahyeon",
+    image: "/bias/ahyeon.webp",
+    description: "Charme naturel et talent remarquable.",
   },
   {
     name: "Rora",
@@ -52,5 +52,10 @@ export const favoriteBias: KpopProfile[] = [
     name: "Ella",
     image: "/bias/ella.webp",
     description: "Un style moderne et créatif.",
+  },
+  {
+    name: "daniella",
+    image: "/bias/daniella.webp",
+    description: "Voix puissante, personnalité rayonnante",
   },
 ];

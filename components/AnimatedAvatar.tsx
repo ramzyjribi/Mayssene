@@ -130,7 +130,7 @@ export default function AnimatedAvatar() {
     <button
       type="button"
       aria-label="Avatar animé de Mayssene"
-      className="group relative mx-auto flex aspect-square w-full max-w-[300px] cursor-pointer items-center justify-center rounded-full outline-none transition-transform duration-500 hover:scale-[1.03] focus-visible:ring-4 focus-visible:ring-[#d6b85f]/40 sm:max-w-[380px]"
+      className="avatar-stage group relative mx-auto flex aspect-square w-full max-w-[300px] cursor-pointer items-center justify-center rounded-full outline-none transition-transform duration-500 hover:scale-[1.03] focus-visible:ring-4 focus-visible:ring-[#d6b85f]/40 sm:max-w-[380px]"
       onClick={() => runSequence(clickSequence)}
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
