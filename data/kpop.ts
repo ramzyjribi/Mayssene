@@ -35,7 +35,7 @@ export const favoriteBias: KpopProfile[] = [
   },
   {
     name: "Ahyeon",
-    image: "/bias/ahyeon.webp",
+    image: "/bias/Ahyeon.webp",
     description: "Charme naturel et talent remarquable.",
   },
   {
