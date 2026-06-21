@@ -13,6 +13,8 @@ const avatarSources: Record<AvatarMood, string> = {
   coucou: "/avatar/clean/avatar_coucou.webp",
 };
 
+const avatarMoods = Object.keys(avatarSources) as AvatarMood[];
+
 type SequenceStep = {
   mood: AvatarMood;
   duration: number;
@@ -39,6 +41,7 @@ const clickSequence: SequenceStep[] = [
 
 export default function AnimatedAvatar() {
   const [mood, setMood] = useState<AvatarMood>("neutre");
+  const [assetsReady, setAssetsReady] = useState(false);
   const timers = useRef<number[]>([]);
   const intervalRef = useRef<number | null>(null);
   const isAnimating = useRef(false);
@@ -80,10 +83,49 @@ export default function AnimatedAvatar() {
   );
 
   useEffect(() => {
-    runSequence(introSequence);
-  }, [runSequence]);
+    let cancelled = false;
+
+    const preloadAvatar = async (source: string) => {
+      const image = new window.Image();
+      image.decoding = "async";
+      image.src = source;
+
+      if (!image.complete) {
+        await new Promise<void>((resolve, reject) => {
+          image.onload = () => resolve();
+          image.onerror = () => reject(new Error(`Impossible de charger ${source}`));
+        });
+      }
+
+      await image.decode().catch(() => undefined);
+    };
+
+    Promise.all(avatarMoods.map((avatarMood) => preloadAvatar(avatarSources[avatarMood])))
+      .then(() => {
+        if (!cancelled) {
+          setAssetsReady(true);
+        }
+      })
+      .catch(() => {
+        // Keep the neutral avatar visible if an optional animation frame is unavailable.
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
+    if (assetsReady) {
+      runSequence(introSequence);
+    }
+  }, [assetsReady, runSequence]);
+
+  useEffect(() => {
+    if (!assetsReady) {
+      return;
+    }
+
     const scheduleBlink = () => {
       if (intervalRef.current) {
         window.clearTimeout(intervalRef.current);
@@ -110,18 +152,18 @@ export default function AnimatedAvatar() {
         window.clearTimeout(intervalRef.current);
       }
     };
-  }, [clearTimers, runSequence]);
+  }, [assetsReady, clearTimers, runSequence]);
 
   const handlePointerEnter = () => {
     isHovering.current = true;
-    if (!isAnimating.current) {
+    if (assetsReady && !isAnimating.current) {
       setMood("sourire");
     }
   };
 
   const handlePointerLeave = () => {
     isHovering.current = false;
-    if (!isAnimating.current) {
+    if (assetsReady && !isAnimating.current) {
       setMood("neutre");
     }
   };
@@ -131,20 +173,21 @@ export default function AnimatedAvatar() {
       type="button"
       aria-label="Avatar animé de Mayssene"
       className="avatar-stage group relative mx-auto flex aspect-square w-full max-w-[300px] cursor-pointer items-center justify-center rounded-full outline-none transition-transform duration-500 hover:scale-[1.03] focus-visible:ring-4 focus-visible:ring-[#d6b85f]/40 sm:max-w-[380px]"
-      onClick={() => runSequence(clickSequence)}
+      onClick={() => assetsReady && runSequence(clickSequence)}
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
     >
       <span className="absolute inset-[7%] rounded-full bg-[#fff8ee]/75 shadow-[0_28px_90px_rgba(153,115,135,0.22)]" />
       <span className="absolute inset-[12%] rounded-full border border-white/80" />
       <Image
-        key={mood}
         src={avatarSources[mood]}
         alt=""
         width={720}
         height={720}
-        priority
-        className="avatar-breathe relative z-10 h-full w-full object-contain transition-opacity duration-300"
+        preload={mood === "neutre"}
+        loading={mood === "neutre" ? undefined : "eager"}
+        unoptimized
+        className="avatar-breathe relative z-10 h-full w-full object-contain"
       />
     </button>
   );
