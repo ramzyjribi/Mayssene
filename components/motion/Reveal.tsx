@@ -1,6 +1,7 @@
 "use client";
 
 import { m, type Variants } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 
 const cardVariants: Variants = {
   hidden: { opacity: 0, y: 22, scale: 0.985 },
@@ -68,9 +69,43 @@ export function StaggerContainer({
   );
 }
 
-export function RevealCard({ children, className = "h-full" }: MotionChildrenProps) {
+export function RevealCard({
+  children,
+  className = "h-full",
+  tapFeedback = true,
+}: MotionChildrenProps & { tapFeedback?: boolean }) {
+  const [isTapped, setIsTapped] = useState(false);
+  const tapTimer = useRef<number | null>(null);
+
+  useEffect(
+    () => () => {
+      if (tapTimer.current) {
+        window.clearTimeout(tapTimer.current);
+      }
+    },
+    [],
+  );
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!tapFeedback || (event.pointerType !== "touch" && event.pointerType !== "pen")) {
+      return;
+    }
+
+    setIsTapped(true);
+    if (tapTimer.current) {
+      window.clearTimeout(tapTimer.current);
+    }
+    tapTimer.current = window.setTimeout(() => setIsTapped(false), 650);
+  };
+
   return (
-    <m.div className={className} variants={cardVariants}>
+    <m.div
+      className={className}
+      variants={cardVariants}
+      data-tapped={isTapped ? "true" : undefined}
+      onPointerDown={handlePointerDown}
+      whileTap={tapFeedback ? { scale: 0.992 } : undefined}
+    >
       {children}
     </m.div>
   );

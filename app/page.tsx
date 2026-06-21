@@ -61,20 +61,20 @@ export default function Home() {
         <FloatingDecorations />
         <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.03fr_0.97fr]">
           <StaggerContainer className="max-w-2xl pt-8 text-center lg:text-left" stagger={0.12}>
-            <RevealCard>
+            <RevealCard tapFeedback={false}>
               <p className="section-kicker hero-kicker mx-auto lg:mx-0">Mayssene World</p>
             </RevealCard>
-            <RevealCard>
+            <RevealCard tapFeedback={false}>
               <h1 className="mt-5 text-5xl font-black leading-[1.02] text-[#46313d] sm:text-6xl lg:text-7xl">
                 {hero.title}
               </h1>
             </RevealCard>
-            <RevealCard>
+            <RevealCard tapFeedback={false}>
               <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-[#725b65] sm:text-xl lg:mx-0">
                 {hero.subtitle}
               </p>
             </RevealCard>
-            <RevealCard>
+            <RevealCard tapFeedback={false}>
               <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
                 <a className="primary-action hero-action" href="#univers">
                   {hero.cta}
@@ -138,7 +138,7 @@ export default function Home() {
       <Section id="youtube" kicker="Ma chaîne YouTube" title="Je réalise moi-même mes montages vidéos">
         <StaggerContainer className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]" stagger={0.14}>
           {featuredVideo ? <RevealCard><FeaturedVideo video={featuredVideo} /></RevealCard> : null}
-          <RevealCard>
+          <RevealCard tapFeedback={false}>
             <StaggerContainer className="grid gap-3" stagger={0.06}>
             {secondaryVideos.map((video) => (
               <RevealCard key={video.url}><VideoLink video={video} /></RevealCard>
@@ -198,7 +198,7 @@ export default function Home() {
             </div>
           </RevealCard>
 
-          <RevealCard>
+          <RevealCard tapFeedback={false}>
             <StaggerContainer className="grid h-full gap-4 sm:grid-cols-3" stagger={0.07}>
               {["Captures d'écran", "Moments préférés", "Histoires à inventer"].map((item) => (
                 <RevealCard key={item}>

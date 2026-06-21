@@ -6,11 +6,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 type AvatarMood = "neutre" | "sourire" | "blink" | "wink" | "coucou";
 
 const avatarSources: Record<AvatarMood, string> = {
-  neutre: "/avatar/clean/avatar_neutre.png",
-  sourire: "/avatar/clean/avatar_sourire.png",
-  blink: "/avatar/clean/avatar_blink.png",
-  wink: "/avatar/clean/avatar_wink.png",
-  coucou: "/avatar/clean/avatar_coucou.png",
+  neutre: "/avatar/clean/avatar_neutre.webp",
+  sourire: "/avatar/clean/avatar_sourire.webp",
+  blink: "/avatar/clean/avatar_blink.webp",
+  wink: "/avatar/clean/avatar_wink.webp",
+  coucou: "/avatar/clean/avatar_coucou.webp",
 };
 
 type SequenceStep = {
