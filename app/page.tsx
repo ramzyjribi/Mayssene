@@ -1,6 +1,7 @@
 import Image from "next/image";
 import AnimatedAvatar from "@/components/AnimatedAvatar";
 import BirthdayBanner from "@/components/BirthdayBanner";
+import KpopGallery from "@/components/KpopGallery";
 import SiteHeader from "@/components/SiteHeader";
 import FloatingDecorations from "@/components/motion/FloatingDecorations";
 import MotionProvider from "@/components/motion/MotionProvider";
@@ -9,7 +10,7 @@ import TimelineConnector from "@/components/motion/TimelineConnector";
 import { dreams } from "@/data/dreams";
 import { guestbookMessages } from "@/data/guestbookMessages";
 import { currentInterests, futureInterests, universeCards } from "@/data/interests";
-import { favoriteBias, favoriteGroups, type KpopProfile } from "@/data/kpop";
+import { favoriteBias, favoriteGroups } from "@/data/kpop";
 import { birthDate, hero } from "@/data/site";
 import { youtubeChannelUrl, youtubeVideos, type YouTubeVideo } from "@/data/youtubeVideos";
 
@@ -440,46 +441,6 @@ function VideoLink({ video }: { video: YouTubeVideo }) {
         Ouvrir sur YouTube →
       </span>
     </a>
-  );
-}
-
-function KpopGallery({
-  title,
-  items,
-  compact,
-}: {
-  title: string;
-  items: KpopProfile[];
-  compact?: boolean;
-}) {
-  return (
-    <div className="mt-10">
-      <RevealSection>
-        <h3 className="text-2xl font-black text-[#46313d]">{title}</h3>
-      </RevealSection>
-      <StaggerContainer className={`mt-5 grid gap-4 ${compact ? "sm:grid-cols-2 lg:grid-cols-5" : "sm:grid-cols-2 lg:grid-cols-4"}`}>
-        {items.map((item) => (
-          <RevealCard key={item.name}>
-            <article className="photocard motion-card group h-full overflow-hidden rounded-[8px] border border-white/80 bg-white/70 shadow-sm">
-              <div className={`photocard-image relative overflow-hidden ${compact ? "aspect-[4/5]" : "aspect-[4/3]"}`}>
-                <Image
-                  src={item.image}
-                  alt={item.name}
-                  fill
-                  sizes={compact ? "(min-width: 1024px) 20vw, 50vw" : "(min-width: 1024px) 25vw, 50vw"}
-                  className="object-cover transition duration-500 group-hover:scale-105"
-                />
-                <span className="photocard-badge">{compact ? "Bias" : "Favori"}</span>
-              </div>
-              <div className="p-4">
-                <h4 className="text-lg font-bold text-[#46313d]">{item.name}</h4>
-                <p className="mt-2 text-sm leading-6 text-[#725b65]">{item.description}</p>
-              </div>
-            </article>
-          </RevealCard>
-        ))}
-      </StaggerContainer>
-    </div>
   );
 }
 
